@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: hooklab-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hooklab
+      POSTGRES_PASSWORD: hooklab_dev
+      POSTGRES_DB: hooklab
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - hooklab_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hooklab -d hooklab"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  hooklab_pgdata:
+
